@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Edit your content</h1>
+
+    <div class="div">
+            <h3 class="h3">Usename :<%= post.username %></h3>
+            <h4 class="h4">Update content</h4>
+
+            <form action="/posts/<%= post.id %>?_method=PATCH" method="POST">
+                <textarea rows="10" cols="35" name="content"><%= post.content %></textarea>
+                <button type="submit">Update</button>
+            </form>
+
+            <br>
+        </div>
+</body>
+</html>

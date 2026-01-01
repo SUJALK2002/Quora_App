@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>  Quora Posts</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1 class="h1"> &#x1F98B; Quora Posts</h1>
+
+    <% for(post of posts){  %>
+        <div class="div">
+            <h3 class="h3">Usename :<%= post.username %></h3>
+            <h4 class="h4">Content : <%= post.content %></h4>
+
+            <br>
+            <div class="divv">
+                <form method="get" action="http://localhost:8080/posts/<%= post.id %>">
+                <button>View in Detail</button>
+            </form>
+            <br>
+            <form method="get" action="http://localhost:8080/posts/<%= post.id %>/edit">
+                <button>Edit Content</button>
+            </form>
+
+            <form action="/posts/<%= post.id %>?_method=DELETE" method="POST">
+                <button type="submit" style="background-color: rgb(252, 48, 12);">Delete</button>
+            </form>
+
+            </div>
+            <br>
+        </div>
+    <% } %>
+npm i @faker-js/faker
+        <br>
+
+    <form method="get" action="http://localhost:8080/posts/new">
+        <button>Create New Post</button>
+    </form>
+    
+    <br>
+
+    <a href="http://localhost:8080/posts/new">Create new post</a>
+</body>
+</html>
